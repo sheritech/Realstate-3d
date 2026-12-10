@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Residences — Real Estate 360° Demo</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d0f12;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    #panorama {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Top property header */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .brand-badge {
+      pointer-events: auto;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(16, 18, 22, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-badge small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f5b942;
+    }
+
+    .brand-badge strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .whatsapp-btn {
+      pointer-events: auto;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #25d366;
+      color: #09130c;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Glass property info card */
+    .info-card {
+      position: fixed;
+      left: 16px;
+      bottom: 84px;
+      z-index: 10;
+      max-width: 340px;
+      width: calc(100vw - 32px);
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(16, 18, 22, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .info-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #f5b942;
+      margin-bottom: 4px;
+    }
+
+    .info-card h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 10px;
+    }
+
+    .specs-row {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Bottom space selector bar */
+    .space-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+      max-width: calc(100vw - 32px);
+      overflow-x: auto;
+      padding: 8px;
+      border-radius: 16px;
+      background: rgba(16, 18, 22, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .space-btn {
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .space-btn.active {
+      background: #ffffff;
+      color: #111111;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div id="panorama"></div>
+
+  <header class="top-bar">
+    <div class="brand-badge">
+      <small>Demo Listing</small>
+      <strong>Aura Residences — Unit 15B</strong>
+    </div>
+    <!-- Replace 923000000000 with the client's WhatsApp number (country code + number, no + or spaces) -->
+    <a
+      class="whatsapp-btn"
+      href="https://wa.me/923000000000?text=Hi%2C%20I%20would%20like%20to%20book%20a%20viewing%20for%20Aura%20Residences%20Unit%2015B."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Book Visit
+    </a>
+  </header>
+
+  <section class="info-card" aria-live="polite">
+    <div id="spaceTag" class="info-tag">Floor 15 • Sky Residence</div>
+    <h1 id="spaceTitle">Main Living Space</h1>
+    <p id="spaceDesc">
+      Drag to look around the space, or tap a room button below to jump to another area.
+    </p>
+    <div class="specs-row">
+      <span id="spaceArea">Area: 1,450 sq.ft</span>
+      <span id="spacePrice">Guide: $420,000</span>
+    </div>
+  </section>
+
+  <nav class="space-bar" aria-label="Property spaces">
+    <button class="space-btn active" data-scene="living">Living Space</button>
+    <button class="space-btn" data-scene="interior">Interior Wing</button>
+    <button class="space-btn" data-scene="terrace">Overlook View</button>
+  </nav>
+
+  <script>
+    const propertySpaces = {
+      living: {
+        tag: "Floor 15 • Sky Residence",
+        title: "Main Living Space",
+        desc: "Open layout with natural daylight and smooth sightlines connecting the main living and dining areas.",
+        area: "Area: 1,450 sq.ft",
+        price: "Guide: $420,000"
+      },
+      interior: {
+        tag: "Floor 15 • Interior Wing",
+        title: "Gallery & Lounge",
+        desc: "Quiet interior lounge area designed for entertaining guests or setting up a private work corner.",
+        area: "Suite: 2 Bed • 2 Bath",
+        price: "Ready for Viewing"
+      },
+      terrace: {
+        tag: "Rooftop • Panoramic View",
+        title: "Open Horizon View",
+        desc: "Wide-angle outlook ideal for showcasing outdoor views, sunset light, or surrounding neighborhood context.",
+        area: "Balcony: 280 sq.ft",
+        price: "Direct Inquiry Open"
+      }
+    };
+
+    const viewer = pannellum.viewer("panorama", {
+      default: {
+        firstScene: "living",
+        sceneFadeDuration: 900,
+        autoLoad: true
+      },
+      scenes: {
+        living: {
+          title: "Main Living Space",
+          type: "equirectangular",
+          panorama: "https://pannellum.org/images/alma.jpg",
+          hfov: 110,
+          hotSpots: [
+            {
+              pitch: -3,
+              yaw: 75,
+              type: "scene",
+              text: "View Gallery & Lounge",
+              sceneId: "interior"
+            }
+          ]
+        },
+        interior: {
+          title: "Gallery & Lounge",
+          type: "equirectangular",
+          panorama: "https://pannellum.org/images/bma-1.jpg",
+          hfov: 110,
+          hotSpots: [
+            {
+              pitch: -3,
+              yaw: -90,
+              type: "scene",
+              text: "Back to Living Space",
+              sceneId: "living"
+            }
+          ]
+        },
+        terrace: {
+          title: "Open Horizon View",
+          type: "equirectangular",
+          panorama: "https://pannellum.org/images/cerro-toco-0.jpg",
+          hfov: 110,
+          hotSpots: [
+            {
+              pitch: 0,
+              yaw: 180,
+              type: "scene",
+              text: "Back to Living Space",
+              sceneId: "living"
+            }
+          ]
+        }
+      }
+    });
+
+    const buttons = document.querySelectorAll(".space-btn");
+    const spaceTag = document.getElementById("spaceTag");
+    const spaceTitle = document.getElementById("spaceTitle");
+    const spaceDesc = document.getElementById("spaceDesc");
+    const spaceArea = document.getElementById("spaceArea");
+    const spacePrice = document.getElementById("spacePrice");
+
+    function updatePropertyCard(sceneId) {
+      const info = propertySpaces[sceneId];
+      if (!info) return;
+      spaceTag.textContent = info.tag;
+      spaceTitle.textContent = info.title;
+      spaceDesc.textContent = info.desc;
+      spaceArea.textContent = info.area;
+      spacePrice.textContent = info.price;
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.scene === sceneId);
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.scene;
+        viewer.loadScene(target);
+        updatePropertyCard(target);
+      });
+    });
+
+    viewer.on("scenechange", (newSceneId) => {
+      updatePropertyCard(newSceneId);
+    });
+  </script>
+</body>
+</html>
